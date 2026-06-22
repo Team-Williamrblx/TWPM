@@ -16,7 +16,7 @@ COPY package.json pnpm-lock.yaml ./
 COPY prisma ./prisma/
 
 # Install dependencies (pnpm store cached across builds)
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+RUN --mount=type=cache,id=s/df1c1e1c-3421-4de5-806f-fd2e608ad7e1-/root/.local/share/pnpm/store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
 # Generate Prisma client for the specific platform
@@ -26,7 +26,7 @@ RUN pnpm exec prisma generate
 COPY . .
 
 # Build the app (Next.js cache persisted across builds)
-RUN --mount=type=cache,target=/usr/src/app/.next/cache \
+RUN --mount=type=cache,id=s/df1c1e1c-3421-4de5-806f-fd2e608ad7e1-/usr/src/app/.next/cache,target=/usr/src/app/.next/cache \
     pnpm run build
 
 # Expose port 3000
